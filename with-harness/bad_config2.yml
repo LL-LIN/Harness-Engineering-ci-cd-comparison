@@ -1,0 +1,8 @@
+pipeline:
+  name: bad
+  stages:
+    - name: build
+      steps:
+        - name: compile
+          cmd: echo test
+          timeout: invalid

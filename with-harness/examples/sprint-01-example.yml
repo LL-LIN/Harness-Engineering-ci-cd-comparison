@@ -1,0 +1,47 @@
+# Sprint 01 Example Configuration
+# This file demonstrates the basic features implemented in Sprint 1:
+# - Sequential stage execution
+# - Parallel step execution within a stage
+# - Environment variables per step
+# - Custom workdir
+
+pipeline:
+  name: sprint-01-test
+
+  stages:
+    # Stage 1: Build (sequential steps)
+    - name: build
+      steps:
+        - name: echo-build
+          cmd: echo "Building project..."
+          workdir: .
+
+        - name: list-files
+          cmd: echo "Current directory files:"
+          workdir: .
+
+    # Stage 2: Test (parallel steps)
+    - name: test
+      parallel: true
+      steps:
+        - name: test-1
+          cmd: echo "Running test 1..."
+
+        - name: test-2
+          cmd: echo "Running test 2..."
+
+        - name: test-3
+          cmd: echo "Running test 3..."
+
+    # Stage 3: Deploy (with environment variables)
+    - name: deploy
+      steps:
+        - name: deploy-to-dev
+          cmd: echo "Deploying to $TARGET_ENV"
+          env:
+            TARGET_ENV: development
+
+        - name: deploy-to-prod
+          cmd: echo "Deploying to $TARGET_ENV"
+          env:
+            TARGET_ENV: production

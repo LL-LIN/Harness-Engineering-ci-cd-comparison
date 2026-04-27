@@ -1,0 +1,49 @@
+# 示例 CI/CD 流水线配置
+pipeline:
+  name: "My Project CI"
+
+  stages:
+    - name: "build"
+      parallel: false
+      steps:
+        - name: "install deps"
+          cmd: "pip install -r requirements.txt"
+          workdir: "."
+          env:
+            MY_VAR: "value"
+          timeout: 300
+          if: "success()"
+
+        - name: "run build"
+          cmd: "echo 'Building project...'"
+          timeout: 600
+
+    - name: "test"
+      parallel: true
+      steps:
+        - name: "unit tests"
+          cmd: "echo 'Running unit tests...'"
+          timeout: 300
+          if: "success()"
+
+        - name: "lint"
+          cmd: "echo 'Running linter...'"
+          if: "always()"
+
+    - name: "deploy"
+      steps:
+        - name: "collect artifacts"
+          cmd: "echo 'collecting...'"
+          artifacts:
+            paths:
+              - "dist/**"
+              - "build/**"
+            output: "artifacts/"
+
+  # 可选：子流水线
+  # include:
+  #   - "deploy-pipeline.yml"
+
+  # 可选：定时触发
+  # trigger:
+  #   cron: "0 * * * *"

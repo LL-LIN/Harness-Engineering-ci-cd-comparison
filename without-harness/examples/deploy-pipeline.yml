@@ -1,0 +1,19 @@
+# 子流水线示例 - 部署流水线
+pipeline:
+  name: "Deploy Pipeline"
+
+  stages:
+    - name: "prepare"
+      steps:
+        - name: "check env"
+          cmd: "echo 'Checking deployment environment...'"
+
+    - name: "deploy"
+      steps:
+        - name: "deploy app"
+          cmd: "echo 'Deploying application...'"
+          if: "success()"
+
+        - name: "verify"
+          cmd: "echo 'Verifying deployment...'"
+          if: "success()"

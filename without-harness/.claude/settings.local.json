@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /b /s \"D:\\\\PythonProject\\\\noharness-test-middle-proj\")",
+      "Bash(dir /b \"D:\\\\PythonProject\\\\noharness-test-middle-proj\")",
+      "Bash(pip install -e .)",
+      "Bash(pip install pytest)",
+      "Bash(.venv/Scripts/python -m pip install pytest)",
+      "Bash(D:/ProgramData/miniconda3/python -m pytest tests/ -v)",
+      "Bash(D:/ProgramData/miniconda3/python -m ci_engine run -c examples/.ci-pipeline.yml)",
+      "Bash(D:/ProgramData/miniconda3/python:*)",
+      "Bash(curl -s http://127.0.0.1:5001)"
+    ]
+  }
+}

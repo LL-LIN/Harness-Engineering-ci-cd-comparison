@@ -1,0 +1,8 @@
+pipeline:
+  stages:
+    - name: build
+      steps:
+        - name: compile
+          cmd: echo "Compiling..." && if not exist dist mkdir dist && echo ok > dist\app.bin
+        - name: lint
+          cmd: echo "Linting code..."

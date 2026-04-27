@@ -1,0 +1,37 @@
+pipeline:
+  name: sprint-02-test-windows
+  stages:
+    - name: build
+      steps:
+        - name: compile
+          cmd: echo "Compiling..." && if not exist dist mkdir dist && echo version 1.0 > dist\version.txt
+          artifacts:
+            paths:
+              - dist/
+
+    - name: test
+      steps:
+        - name: unit-test
+          cmd: echo "Running unit tests..." && timeout /t 1 /nobreak > nul
+          timeout: 60
+          if: success()
+
+        - name: integration-test
+          cmd: echo "Running integration tests..." && timeout /t 1 /nobreak > nul
+          timeout: 5m
+          if: success()
+
+    - name: notify
+      steps:
+        - name: notify-failure
+          cmd: echo "Build or tests failed!"
+          if: failure()
+
+    - name: cleanup
+      steps:
+        - name: clean
+          cmd: echo "Cleaning up..." && timeout /t 1 /nobreak > nul
+          if: always()
+          artifacts:
+            paths:
+              - "*.log"

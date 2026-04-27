@@ -1,0 +1,30 @@
+# 示例流水线配置 - 简单测试
+pipeline:
+  name: "Test Pipeline"
+
+  stages:
+    - name: "test"
+      steps:
+        - name: "hello"
+          cmd: "echo Hello World"
+
+    - name: "demo"
+      parallel: true
+      steps:
+        - name: "task1"
+          cmd: "echo 'Task 1 running'"
+          if: "success()"
+
+        - name: "task2"
+          cmd: "echo 'Task 2 running'"
+          if: "always()"
+
+    - name: "condition-demo"
+      steps:
+        - name: "always runs"
+          cmd: "echo 'This always runs'"
+          if: "always()"
+
+        - name: "runs on success"
+          cmd: "echo 'Previous succeeded'"
+          if: "success()"

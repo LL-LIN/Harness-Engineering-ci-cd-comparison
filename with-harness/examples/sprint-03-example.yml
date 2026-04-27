@@ -1,0 +1,35 @@
+pipeline:
+  name: sprint-03-test
+  trigger:
+    schedule: "0 2 * * *"  # Daily at 2am
+
+  include:
+    - ./includes/build-steps.yml
+
+  stages:
+    - name: test
+      parallel: true
+      steps:
+        - name: unit-test
+          cmd: echo "Running unit tests..."
+          timeout: 60
+
+        - name: integration-test
+          cmd: echo "Running integration tests..."
+          depends_on: [unit-test]
+          allow_failure: true
+
+        - name: manual-approval
+          cmd: echo "Approved!"
+          when: manual
+
+    - name: deploy
+      steps:
+        - name: deploy-staging
+          cmd: echo "Deploying to staging..."
+          when: manual
+
+        - name: deploy-prod
+          cmd: echo "Deploying to production..."
+          depends_on: [deploy-staging]
+          when: manual

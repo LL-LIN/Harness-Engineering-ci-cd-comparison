@@ -1,0 +1,40 @@
+# Sprint 2 Example Configuration
+# Demonstrates: conditional execution, timeout control, and artifact collection
+
+pipeline:
+  name: sprint-02-test
+  stages:
+    - name: build
+      steps:
+        - name: compile
+          cmd: echo "Compiling..." && mkdir -p dist && echo "version 1.0" > dist/version.txt
+          artifacts:
+            paths:
+              - dist/
+
+    - name: test
+      steps:
+        - name: unit-test
+          cmd: echo "Running unit tests..." && sleep 1
+          timeout: 60    # Number format, 60 seconds
+          if: success()
+
+        - name: integration-test
+          cmd: echo "Running integration tests..." && sleep 1
+          timeout: 5m    # String format, 5 minutes
+          if: success()
+
+    - name: notify
+      steps:
+        - name: notify-failure
+          cmd: echo "Build or tests failed!"
+          if: failure()
+
+    - name: cleanup
+      steps:
+        - name: clean
+          cmd: echo "Cleaning up..." && sleep 1
+          if: always()
+          artifacts:
+            paths:
+              - "*.log"

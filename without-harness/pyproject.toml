@@ -1,0 +1,14 @@
+[project]
+name = "noharness-test-middle-proj"
+version = "0.1.0"
+description = "微型 CI/CD 流水线引擎"
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+web = ["flask>=3.0"]
+
+[project.scripts]
+ci-engine = "ci_engine.cli:main"

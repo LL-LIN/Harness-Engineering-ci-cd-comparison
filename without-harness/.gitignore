@@ -1,0 +1,35 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# Python 缓存与编译
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 包管理
+*.egg-info/
+*.egg
+dist/
+build/
+
+# 测试与覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE 与编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统杂项
+Thumbs.db
+.DS_Store
+
+# 项目运行时生成的数据（可选）
+pipeline-report.json
+artifacts/

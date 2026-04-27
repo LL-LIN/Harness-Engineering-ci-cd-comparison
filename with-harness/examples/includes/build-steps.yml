@@ -1,0 +1,13 @@
+pipeline:
+  stages:
+    - name: build
+      steps:
+        - name: compile
+          cmd: echo "Compiling..." && mkdir -p dist && touch dist/app.bin
+          artifacts:
+            paths:
+              - dist/
+
+        - name: lint
+          cmd: echo "Linting..."
+          allow_failure: true
