@@ -1,0 +1,35 @@
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 包管理
+*.egg-info/
+dist/
+build/
+
+# 测试与覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# 运行时产物
+pipeline-report.json
+artifacts/
+
+# Auto‑Harness 状态文件（只保留文档，忽略运行时状态）
+with-harness/.harness/status.md
+with-harness/.harness/checkpoints/
+with-harness/.harness/runtime.md
